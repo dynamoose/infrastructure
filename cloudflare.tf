@@ -12,7 +12,7 @@ variable "pages_apex" {
 
   validation {
     condition = var.pages_apex == null ? true : (
-      can(regex("^[a-z0-9-]+[.]pages[.]cloud[.]rrainn[.]com$", var.pages_apex.hostname)) &&
+      can(regex("^[a-z0-9-]+[.]pages[.]rrainn[.]xyz$", var.pages_apex.hostname)) &&
       try(trimspace(var.pages_apex.ownership_value) != "", false) &&
       (!var.pages_apex.cutover || try(trimspace(var.pages_apex.certificate_cname) != "", false))
     )

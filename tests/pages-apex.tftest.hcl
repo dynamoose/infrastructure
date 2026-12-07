@@ -28,7 +28,7 @@ run "ownership_only" {
 
   variables {
     pages_apex = {
-      hostname        = "dynamoose-example.pages.cloud.rrainn.com"
+      hostname        = "dynamoose-example.pages.rrainn.xyz"
       ownership_value = "rrainn-pages=example-proof"
     }
   }
@@ -44,7 +44,7 @@ run "certificate_preparation_and_rollback" {
 
   variables {
     pages_apex = {
-      hostname          = "dynamoose-example.pages.cloud.rrainn.com"
+      hostname          = "dynamoose-example.pages.rrainn.xyz"
       ownership_value   = "rrainn-pages=example-proof"
       certificate_cname = "example.acme.invalid"
       cutover           = false
@@ -62,7 +62,7 @@ run "dns_only_cutover" {
 
   variables {
     pages_apex = {
-      hostname          = "dynamoose-example.pages.cloud.rrainn.com"
+      hostname          = "dynamoose-example.pages.rrainn.xyz"
       ownership_value   = "rrainn-pages=example-proof"
       certificate_cname = "example.acme.invalid"
       cutover           = true
@@ -70,7 +70,7 @@ run "dns_only_cutover" {
   }
 
   assert {
-    condition     = cloudflare_record.dynamoosejs_com.value == "dynamoose-example.pages.cloud.rrainn.com" && !cloudflare_record.dynamoosejs_com.proxied
+    condition     = cloudflare_record.dynamoosejs_com.value == "dynamoose-example.pages.rrainn.xyz" && !cloudflare_record.dynamoosejs_com.proxied
     error_message = "The apex must point directly to Pages with proxying disabled."
   }
 
@@ -91,7 +91,7 @@ run "cutover_requires_certificate_delegation" {
 
   variables {
     pages_apex = {
-      hostname        = "dynamoose-example.pages.cloud.rrainn.com"
+      hostname        = "dynamoose-example.pages.rrainn.xyz"
       ownership_value = "rrainn-pages=example-proof"
       cutover         = true
     }
