@@ -54,3 +54,18 @@ pages_apex = {
 To roll back traffic, set `cutover = false` and merge the change. Terraform
 restores the CloudFront target with the Cloudflare proxy enabled. Keep the
 CloudFront distribution and S3 bucket available throughout the cutover.
+
+### Reconcile a reverted cutover
+
+If `cutover = true` is already on `main` but Cloudflare still has the
+proxied CloudFront apex, open a documentation-only PR to get a fresh plan.
+Before merging, confirm that the only planned action is one in-place update
+of `cloudflare_record.dynamoosejs_com`: set the CNAME target to the generated
+Pages hostname and set `proxied = false`. Stop if the plan includes any
+other changes. Leave the ownership TXT, certificate delegation, and
+versioned and preview records alone.
+
+A push to `main` runs a fresh Terraform apply. Check its logs for exactly
+one change, then verify authoritative A and AAAA responses and run public
+HTTPS checks over both IPv4 and IPv6 without overriding DNS. Spot-check the
+versioned and preview sites. Keep CloudFront and S3 available for rollback.
